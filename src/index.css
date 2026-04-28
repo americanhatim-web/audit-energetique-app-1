@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-main-bg: #F4F0E4;
+  --color-card-bg: #EAE6D7;
+  --color-input-bg: #DFDACB;
+  --color-primary-text: #2C3D30;
+  --color-secondary-text: #526356;
+  --color-border-custom: #C4C5BA;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-main-bg);
+    color: var(--color-primary-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg transition-all cursor-pointer text-sm font-medium;
+  }
+
+  .sidebar-item:hover {
+    @apply bg-[var(--color-card-bg)] text-[var(--color-primary-text)];
+  }
+
+  .sidebar-item.active {
+    @apply bg-[var(--color-input-bg)] text-[var(--color-primary-text)] shadow-sm;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-container {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    background: white !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .card-to-print {
+    box-shadow: none !important;
+    border: 1px solid #eee !important;
+    margin-bottom: 20px !important;
+    page-break-inside: avoid !important;
+  }
+}
+
+/* Styles pour les titres avec effet 3D */
+.single-title {
+  font-size: 28px; 
+  color: #2c3e50; 
+  margin: 15px 0;
+  padding: 15px; 
+  background-color: #e6f7ff; 
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); 
+  text-align: center; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+  transform-style: preserve-3d; 
+}
+
+.single-title:hover {
+  transform: scale(1.05) rotateY(5deg); 
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); 
+}
